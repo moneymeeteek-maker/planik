@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+
+<html lang="pl">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<meta name="theme-color" content="#090b16">
+
+<title>CALISTHENICS // Twój plan treningowy</title>
+
+<style>
+
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+
+:root{--bg:#090b16;--panel:#111629;--panel2:#171e35;--line:rgba(177,190,255,.13);--text:#f4f6ff;--muted:#9ba6c5;--purple:#9b7bff;--cyan:#59e1e9;--green:#73e0b0;--shadow:0 24px 70px #0008}
+
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 15% 0%,#252052 0,transparent 36%),radial-gradient(ellipse at 90% 30%,#103346 0,transparent 32%),var(--bg);color:var(--text);font-family:'DM Sans',sans-serif;min-height:100vh;overflow-x:hidden}
+
+body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.16;background-image:linear-gradient(#aab7ff0b 1px,transparent 1px),linear-gradient(90deg,#aab7ff0b 1px,transparent 1px);background-size:42px 42px;mask-image:linear-gradient(to bottom,#000,transparent 80%);z-index:-1}
+
+button,input{font:inherit}button{cursor:pointer}.wrap{max-width:1180px;margin:auto;padding:28px 24px 70px}
+
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:62px;animation:drop .7s both}.brand{display:flex;align-items:center;gap:12px;font-family:'Space Grotesk';font-weight:700;letter-spacing:.08em}.brand-mark{width:38px;height:38px;border-radius:12px;background:linear-gradient(135deg,var(--purple),var(--cyan));display:grid;place-items:center;color:#090b16;font-size:20px;box-shadow:0 0 30px #9b7bff55}.brand small{display:block;color:var(--muted);font:600 10px 'DM Sans';letter-spacing:.2em;margin-top:3px}.top-pill{border:1px solid var(--line);border-radius:99px;padding:9px 14px;color:#c5cbe0;font-size:12px;background:#ffffff08}
+
+.hero{display:grid;grid-template-columns:1.35fr .65fr;gap:34px;align-items:end;margin-bottom:34px}.eyebrow{color:var(--cyan);font-size:11px;font-weight:800;letter-spacing:.24em;text-transform:uppercase;margin-bottom:16px}.hero h1{font:700 clamp(38px,6vw,68px)/.98 'Space Grotesk';letter-spacing:-.055em;margin:0 0 18px;max-width:700px}.hero h1 span{background:linear-gradient(100deg,#b9a5ff,var(--cyan));-webkit-background-clip:text;background-clip:text;color:transparent}.hero p{color:var(--muted);font-size:15px;line-height:1.7;max-width:590px;margin:0}.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.stat{padding:18px;border:1px solid var(--line);border-radius:18px;background:linear-gradient(145deg,#ffffff0b,#ffffff03);backdrop-filter:blur(10px)}.stat strong{font:700 29px 'Space Grotesk';display:block}.stat span{font-size:11px;color:var(--muted);letter-spacing:.08em;text-transform:uppercase}
+
+.progress-panel{display:flex;align-items:center;gap:18px;padding:18px 22px;border:1px solid var(--line);border-radius:20px;background:#111629c9;margin:28px 0 36px;box-shadow:var(--shadow)}.progress-ring{width:58px;height:58px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--cyan) var(--progress,0%),#ffffff12 0);position:relative;flex:none}.progress-ring:before{content:"";position:absolute;inset:5px;border-radius:50%;background:#111629}.progress-ring b{position:relative;font-size:12px}.progress-copy{flex:1}.progress-copy strong{display:block;font-size:14px}.progress-copy span{font-size:12px;color:var(--muted)}.reset{border:1px solid var(--line);color:#cbd2e9;background:#ffffff08;border-radius:11px;padding:9px 12px;font-size:11px}
+
+.section-head{display:flex;align-items:end;justify-content:space-between;gap:16px;margin:0 0 16px}.section-head h2{font:700 23px 'Space Grotesk';margin:0}.section-head p{margin:5px 0 0;color:var(--muted);font-size:12px}.search{width:min(270px,45vw);border:1px solid var(--line);background:#111629;color:white;border-radius:12px;padding:12px 14px;outline:none}.search:focus{border-color:var(--purple);box-shadow:0 0 0 3px #9b7bff22}
+
+.days{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:26px}.day{position:relative;text-align:left;border:1px solid var(--line);background:linear-gradient(145deg,#171e35,#101526);border-radius:17px;padding:17px;color:var(--text);transition:.25s;overflow:hidden}.day:after{content:"";position:absolute;width:90px;height:90px;border-radius:50%;right:-42px;top:-42px;background:var(--glow,#9b7bff);filter:blur(38px);opacity:.2}.day:hover{transform:translateY(-4px);border-color:#9b7bff88}.day.active{border-color:var(--purple);background:linear-gradient(145deg,#28234b,#151b30);box-shadow:0 10px 35px #9b7bff20}.day .num{font-size:10px;letter-spacing:.18em;color:var(--cyan);font-weight:800}.day strong{display:block;font:700 16px 'Space Grotesk';margin:8px 0 5px}.day small{font-size:11px;color:var(--muted)}.day .count{display:inline-block;margin-top:13px;font-size:10px;padding:5px 8px;background:#ffffff0b;border-radius:20px;color:#cdd4eb}
+
+.workout-title{display:flex;justify-content:space-between;align-items:center;margin:26px 0 14px}.workout-title h3{font:700 20px 'Space Grotesk';margin:0}.workout-title span{color:var(--muted);font-size:12px}.exercise-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:11px}.exercise{border:1px solid var(--line);border-radius:16px;background:linear-gradient(130deg,#171e34dd,#101526dd);padding:16px;display:flex;align-items:center;gap:14px;min-width:0;transition:transform .22s,border-color .22s,background .22s;animation:rise .45s both}.exercise:hover{transform:translateY(-3px);border-color:#59e1e966;background:#1a2440}.exercise.done{border-color:#73e0b055;background:#11251f66}.ex-icon{width:45px;height:45px;flex:none;border-radius:13px;display:grid;place-items:center;background:linear-gradient(135deg,#9b7bff25,#59e1e925);font-size:21px}.ex-info{min-width:0;flex:1}.ex-info strong{display:block;font-size:14px;white-space:normal}.ex-info small{display:block;color:var(--muted);font-size:11px;margin-top:5px}.ex-arrow{color:#8e9abb;font-size:20px}.done-mark{font-size:11px;color:var(--green);font-weight:700}
+
+.no-results{padding:35px;text-align:center;color:var(--muted);border:1px dashed var(--line);border-radius:16px;grid-column:1/-1}
+
+.note{margin-top:32px;padding:20px 22px;border:1px solid #59e1e933;background:linear-gradient(110deg,#59e1e90c,#9b7bff0c);border-radius:18px;color:#c7cfe5;font-size:12px;line-height:1.7}.note strong{color:white}.footer{text-align:center;color:#6e7897;font-size:11px;margin-top:42px;letter-spacing:.1em}
+
+.modal{position:fixed;inset:0;background:#050711d9;backdrop-filter:blur(12px);z-index:10;display:none;align-items:center;justify-content:center;padding:18px}.modal.open{display:flex;animation:fade .2s}.modal-box{width:min(760px,100%);max-height:92vh;overflow:auto;background:linear-gradient(145deg,#1b2240,#0e1324);border:1px solid #a99aff44;border-radius:24px;box-shadow:0 30px 100px #000b;animation:pop .28s both}.modal-head{padding:24px 26px 18px;border-bottom:1px solid var(--line);position:relative}.modal-head .eyebrow{margin-bottom:8px}.modal-head h2{font:700 clamp(23px,4vw,32px) 'Space Grotesk';margin:0 42px 10px 0}.modal-head p{margin:0;color:var(--muted);font-size:13px}.close{position:absolute;right:18px;top:18px;width:36px;height:36px;border-radius:11px;border:1px solid var(--line);background:#ffffff0a;color:white;font-size:20px}.modal-body{padding:22px 26px 26px}.meta{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:20px}.chip{padding:8px 11px;border:1px solid var(--line);background:#ffffff08;border-radius:10px;font-size:12px;color:#dce2f7}.chip b{color:var(--cyan);margin-right:4px}.how-title{font:700 15px 'Space Grotesk';margin:0 0 12px}.steps{padding:0;margin:0 0 20px;list-style:none;counter-reset:step}.steps li{counter-increment:step;position:relative;padding:0 0 13px 36px;color:#cbd2e7;font-size:13px;line-height:1.65}.steps li:before{content:counter(step);position:absolute;left:0;top:0;width:24px;height:24px;border-radius:8px;background:#9b7bff25;color:#c4b5ff;display:grid;place-items:center;font-size:11px;font-weight:800}.tips{padding:14px 16px;border-radius:13px;background:#59e1e90d;border:1px solid #59e1e922;color:#b9c9dc;font-size:12px;line-height:1.65;margin-bottom:20px}.tips strong{color:var(--cyan)}.sets{border-top:1px solid var(--line);padding-top:18px}.sets-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}.sets-top strong{font:700 15px 'Space Grotesk'}.sets-top span{color:var(--muted);font-size:11px}.set-list{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.set-check{display:flex;align-items:center;justify-content:center;gap:8px;padding:12px 8px;border:1px solid var(--line);border-radius:11px;background:#ffffff06;color:#cdd5ed;font-size:12px}.set-check input{accent-color:#8f78ff;width:16px;height:16px}.set-check:has(input:checked){border-color:#73e0b077;background:#73e0b011;color:var(--green)}.modal-actions{display:flex;justify-content:space-between;gap:10px;margin-top:18px}.action{border:1px solid var(--line);border-radius:11px;padding:11px 15px;background:#ffffff08;color:white;font-size:12px}.action.primary{background:linear-gradient(100deg,#8e70f3,#4acbd9);border:0;color:#090b16;font-weight:800}.toast{position:fixed;bottom:22px;left:50%;transform:translate(-50%,20px);background:#17233a;border:1px solid #59e1e966;color:white;padding:11px 16px;border-radius:12px;font-size:12px;opacity:0;pointer-events:none;transition:.25s;z-index:20}.toast.show{opacity:1;transform:translate(-50%,0)}
+
+@keyframes drop{from{opacity:0;transform:translateY(-15px)}to{opacity:1;transform:none}}@keyframes rise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}@keyframes fade{from{opacity:0}to{opacity:1}}@keyframes pop{from{opacity:0;transform:translateY(15px) scale(.98)}to{opacity:1;transform:none}}
+
+@media(max-width:760px){.wrap{padding:19px 15px 50px}.topbar{margin-bottom:42px}.hero{grid-template-columns:1fr;gap:22px}.stats{max-width:400px}.days{grid-template-columns:repeat(2,1fr)}.exercise-grid{grid-template-columns:1fr}.section-head{align-items:start;flex-direction:column}.search{width:100%}.progress-panel{padding:14px}.reset{font-size:10px}.modal-head,.modal-body{padding-left:18px;padding-right:18px}}
+
+@media(max-width:390px){.day{padding:13px}.day strong{font-size:14px}.set-list{grid-template-columns:repeat(2,1fr)}.top-pill{display:none}}
+
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="wrap">
+
+<header class="topbar"><div class="brand"><div class="brand-mark">✦</div><div>CALISTHENICS<small>TRAINING SYSTEM / PERSONAL PLAN</small></div></div><div class="top-pill">✧ PLAN TRENINGOWY • 4 DNI</div></header>
+
+<section class="hero"><div><div class="eyebrow">YOUR BODY. YOUR PROGRESS.</div><h1>Buduj siłę.<br><span>Kontroluj ruch.</span></h1><p>Twój plan kalisteniczny rozpisany krok po kroku. Wybierz dzień, otwórz ćwiczenie i sprawdź technikę, serie oraz zakres powtórzeń. Zaznaczaj wykonane serie — postęp zapisuje się na tym urządzeniu.</p></div><div class="stats"><div class="stat"><strong>4</strong><span>Dni treningowe</span></div><div class="stat"><strong>34</strong><span>Ćwiczenia w planie</span></div></div></section>
+
+<section class="progress-panel"><div class="progress-ring" id="ring"><b id="percent">0%</b></div><div class="progress-copy"><strong>Postęp całego planu</strong><span id="progressText">Wykonane serie: 0 z 87</span></div><button class="reset" id="reset">Wyczyść postęp ↺</button></section>
+
+<div class="section-head"><div><h2>Twój harmonogram</h2><p>Wybierz dzień treningowy, aby zobaczyć ćwiczenia.</p></div><input class="search" id="search" placeholder="⌕  Szukaj ćwiczenia..." aria-label="Szukaj ćwiczenia"></div>
+
+<nav class="days" id="days"></nav>
+
+<div class="workout-title"><h3 id="workoutName">PUSH + PLANCHE</h3><span id="workoutDay">PONIEDZIAŁEK • 7 ĆWICZEŃ</span></div>
+
+<div class="exercise-grid" id="exerciseGrid"></div>
+
+<div class="note"><strong>Ważne:</strong> przed treningiem zrób 5–10 minut rozgrzewki (nadgarstki, barki, łokcie, biodra i lekki ruch całego ciała). Wykonuj ruchy kontrolowanie, nie ćwicz przez ostry ból i odpoczywaj między seriami tyle, by zachować dobrą technikę. W ćwiczeniach statycznych podany czas oznacza czas utrzymania pozycji w każdej serii.</div>
+
+<div class="footer">CALISTHENICS TRAINING SYSTEM • MOVE WITH CONTROL</div>
+
+</div>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><div class="modal-box"><div class="modal-head"><div class="eyebrow" id="modalDay">DAY 01 / PUSH + PLANCHE</div><button class="close" id="close" aria-label="Zamknij">×</button><h2 id="modalTitle"></h2><p id="modalSubtitle"></p></div><div class="modal-body"><div class="meta" id="meta"></div><h3 class="how-title">Jak wykonać ćwiczenie?</h3><ol class="steps" id="steps"></ol><div class="tips" id="tips"></div><div class="sets"><div class="sets-top"><strong>Odhacz wykonane serie</strong><span id="setCount"></span></div><div class="set-list" id="setList"></div></div><div class="modal-actions"><button class="action" id="prev">← Poprzednie</button><button class="action primary" id="next">Następne ćwiczenie →</button></div></div></div></div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+
+const daysData=[
+
+{day:"Dzień 1",date:"Poniedziałek",name:"PUSH + PLANCHE",short:"PUSH",color:"#9b7bff",items:[
+
+["Planche lean na paraletkach",3,"10–15 s","Statyczne",["Ustaw paraletki na stabilnym, nieśliskim podłożu i chwyć je mocno, ustawiając dłonie mniej więcej na szerokość barków.","Wejdź do podporu na prostych ramionach. Napnij brzuch i pośladki, a nogi trzymaj razem.","Przesuwaj barki powoli przed dłonie, pochylając całe ciało do przodu. Łokcie pozostają wyprostowane.","Utrzymaj pozycję przez 10–15 sekund, oddychaj spokojnie i wróć do neutralnego podporu."],"Nie zapadaj się w barkach ani w odcinku lędźwiowym. Zacznij od mniejszego pochylenia; zwiększaj je dopiero przy pełnej kontroli."],
+
+["Scapular push-ups",2,"10–12","Dynamiczne",["Przyjmij pozycję wysokiej deski: dłonie pod barkami, ramiona wyprostowane, ciało w jednej linii.","Nie zginając łokci, pozwól klatce piersiowej delikatnie opaść między barki — łopatki zbliżają się do siebie.","Odepchnij podłoże, rozsuwając łopatki i lekko zaokrąglając górną część pleców.","Powtarzaj płynnie, bez uginania łokci i bez kołysania biodrami."],"Ruch odbywa się w łopatkach, a nie w łokciach. Możesz zacząć w klęku podpartym, jeśli pełna deska jest zbyt trudna."],
+
+["Dipy na poręczach",3,"6–10","Dynamiczne",["Złap poręcze i wejdź do podporu. Ustaw barki stabilnie, łokcie wyprostowane, nogi lekko ugięte lub skrzyżowane.","Napnij brzuch i powoli uginaj łokcie, opuszczając ciało między poręcze.","Zejdź tylko tak nisko, jak pozwala bezbolesny zakres i kontrola barków.","Odepchnij poręcze, wracając do podporu. Nie odbijaj się i nie szarp ruchem."],"Nie schodź na siłę bardzo głęboko. Jeśli czujesz ból z przodu barku, przerwij i zmniejsz zakres albo wybierz łatwiejszą wersję."],
+
+["Pompki na paraletkach",3,"8–12","Dynamiczne",["Ustaw paraletki nieco szerzej niż barki. Oprzyj dłonie i przyjmij pozycję deski.","Utrzymuj ciało w jednej linii, napnij brzuch i pośladki.","Uginaj łokcie, opuszczając klatkę piersiową między uchwyty. Łokcie prowadź pod kontrolą, nie rozstawiaj ich skrajnie na boki.","Odepchnij się do pełnego, ale nieprzeprostowanego wyprostu ramion."],"Nie pozwalaj biodrom opadać. W razie potrzeby wykonuj pompki z kolan lub z dłońmi na podwyższeniu."],
+
+["Pike push-ups",3,"6–10","Dynamiczne",["Ustaw dłonie na podłodze, unieś biodra wysoko i przyjmij pozycję odwróconego V. Stopy pozostają na podłożu.","Przenieś część ciężaru na ręce, utrzymując biodra wysoko i brzuch napięty.","Uginaj łokcie, kierując głowę w stronę podłogi nieco przed linię dłoni.","Odepchnij podłoże i wróć do pozycji wyjściowej."],"Im bardziej pionowy tułów, tym większa praca barków. Nie opieraj ciężaru na głowie."],
+
+["Pompki wąskie",2,"8–12","Dynamiczne",["Ustaw dłonie węziej niż barki, pod klatką piersiową. Palce skieruj do przodu lub lekko na zewnątrz.","Wyprostuj nogi i napnij całe ciało, tworząc prostą linię od głowy do pięt.","Opuszczaj klatkę piersiową w kierunku dłoni, trzymając łokcie bliżej tułowia.","Odepchnij się do góry bez zapadania bioder."],"Nie musisz ustawiać dłoni w idealny diament. Wybierz szerokość, przy której nadgarstki czują się komfortowo."],
+
+["Prostowanie ramion z gumą",2,"12–15","Dynamiczne",["Zamocuj gumę wysoko lub przytrzymaj ją stabilnie nad głową. Chwyć końce obiema dłońmi.","Ustaw łokcie blisko tułowia i zegnij je, tak aby przedramiona były skierowane do przodu.","Prostuj łokcie, ściągając dłonie w dół lub do wyprostu — poruszają się głównie przedramiona.","Powoli wróć do pozycji początkowej, nie tracąc napięcia gumy."],"Nie rozchodź łokci na boki ani nie kołysz tułowiem. Guma powinna być pewnie zamocowana."]
+
+]},
+
+{day:"Dzień 2",date:"Wtorek",name:"PULL + CORE",short:"PULL",color:"#59e1e9",items:[
+
+["Podciąganie z gumą lub bez",3,"5–8","Dynamiczne",["Zawieś się na drążku nachwytem, dłonie ustaw nieco szerzej niż barki. Jeśli potrzebujesz, załóż gumę asekuracyjną na drążek i stopę lub kolano.","Napnij brzuch i pośladki, ustaw łopatki aktywnie — nie wisz całkowicie biernie.","Prowadź łokcie w dół i przyciągaj klatkę piersiową w stronę drążka, bez wymachiwania nogami.","Opuść się powoli do kontrolowanego zwisu i rozpocznij kolejne powtórzenie."],"Unikaj bujania i szarpania. Dobierz gumę tak, by każde powtórzenie było pełne i kontrolowane."],
+
+["Chin-ups (podchwyt)",2,"5–8","Dynamiczne",["Złap drążek podchwytem — wnętrza dłoni skierowane do siebie. Dłonie mniej więcej na szerokość barków.","Zwisaj z aktywnymi barkami, napnij brzuch i nogi.","Uginaj łokcie i przyciągaj brodę ponad drążek, nie wysuwając mocno głowy do przodu.","Opuść się spokojnie, aż ramiona będą prawie całkowicie wyprostowane."],"Nie kop nogami. Jeśli nie wykonasz pełnego ruchu, użyj gumy lub wykonuj kontrolowane negatywy."],
+
+["Wiosłowanie gumą",3,"12–15","Dynamiczne",["Zaczep gumę na wysokości brzucha o stabilny punkt lub usiądź z gumą opartą o stopy.","Chwyć końce, wyprostuj plecy i lekko ugnij kolana, jeśli stoisz.","Przyciągaj dłonie w stronę dolnych żeber, prowadząc łokcie blisko ciała i ściągając łopatki.","Powoli wyprostuj ręce, nie zaokrąglając pleców."],"Nie odchylaj tułowia, żeby pomagać sobie ciężarem ciała. Punkt zaczepienia musi być stabilny."],
+
+["Face pulls z gumą",2,"15–20","Dynamiczne",["Zamocuj gumę mniej więcej na wysokości twarzy. Chwyć ją oburącz i cofnij się, aż poczujesz lekki opór.","Ustaw tułów stabilnie, ramiona wyciągnij przed siebie.","Przyciągnij gumę w stronę twarzy, rozdzielając dłonie i kierując łokcie na zewnątrz.","Zatrzymaj ruch na moment, ściągając łopatki, po czym powoli wróć."],"Nie unoś barków do uszu. Użyj lekkiej gumy i skup się na kontroli łopatek."],
+
+["Uginanie ramion z gumą",3,"10–15","Dynamiczne",["Stań na środku gumy stopami, chwyć jej końce podchwytem. Łokcie trzymaj przy bokach.","Ustaw tułów prosto, barki opuszczone, nadgarstki w neutralnej pozycji.","Uginaj łokcie i przyciągaj dłonie w stronę barków, nie przesuwając łokci do przodu.","Powoli opuszczaj dłonie, kontrolując opór gumy."],"Nie kołysz tułowiem i nie wyginaj nadgarstków. Skróć gumę lub zmień jej opór, jeśli ruch jest zbyt łatwy."],
+
+["Hollow body hold",3,"20–30 s","Statyczne",["Połóż się na plecach. Dociśnij odcinek lędźwiowy do podłogi i napnij brzuch.","Unieś łopatki oraz wyprostowane nogi kilka–kilkanaście centymetrów nad ziemię. Ręce wyciągnij za głowę lub trzymaj wzdłuż tułowia.","Utrzymuj pozycję, oddychając krótko i spokojnie. Lędźwie cały czas pozostają dociśnięte.","Opuść nogi, gdy tracisz napięcie, odpocznij i powtórz."],"Jeśli plecy odrywają się od podłogi, ugnij kolana albo trzymaj ręce wzdłuż tułowia. Jakość ważniejsza niż trudna wersja."],
+
+["Reverse crunch",3,"10–15","Dynamiczne",["Połóż się na plecach, ręce ułóż wzdłuż tułowia, kolana zegnij do około 90 stopni.","Napnij brzuch i delikatnie unieś miednicę, przyciągając kolana w stronę klatki piersiowej.","Wykonuj ruch bez zamachu — biodra odrywają się lekko od podłogi dzięki pracy brzucha.","Powoli opuść miednicę i wróć do pozycji wyjściowej."],"Nie rozpędzaj nóg. Skup się na podwijaniu miednicy, a nie na samym przyciąganiu kolan."],
+
+["Side plank",2,"20–30 s/strona","Statyczne",["Połóż się na boku i oprzyj przedramię pod barkiem. Nogi wyprostuj, stopy ustaw jedna na drugiej lub jedna przed drugą.","Unieś biodra, tworząc prostą linię od głowy do stóp.","Napnij brzuch i pośladki, nie skręcaj klatki piersiowej w stronę podłogi.","Utrzymaj 20–30 sekund, następnie zmień stronę."],"Jeśli trudno utrzymać pozycję, ugnij kolana i oprzyj je o podłogę. Wykonaj czas na każdą stronę."]
+
+]},
+
+{day:"Dzień 3",date:"Czwartek",name:"BARKI + HANDSTAND",short:"SKILLS",color:"#ffb86b",items:[
+
+["Pike hold",3,"20–30 s","Statyczne",["Ustaw dłonie na podłodze na szerokość barków i unieś biodra wysoko, tworząc odwrócone V.","Przenieś barki nieco nad dłonie, nie tracąc stabilnego oparcia całych dłoni.","Wyprostuj plecy na tyle, na ile pozwala mobilność, i napnij brzuch.","Utrzymuj pozycję przez 20–30 sekund, równomiernie oddychając."],"Rozkładaj nacisk na całą dłoń, szczególnie nasadę palców. Nie pozwól, by barki zapadały się między ramiona."],
+
+["Wall plank (stopy na ścianie)",3,"20 s","Statyczne",["Ustaw się w pozycji deski stopami skierowanymi w stronę ściany, z piętami opartymi o jej podstawę.","Oprzyj stopy o ścianę na wygodnej wysokości i ustabilizuj ciało w jednej linii.","Mocno odepchnij podłoże, napnij brzuch i pośladki. Głowa pozostaje przedłużeniem kręgosłupa.","Utrzymaj 20 sekund, po czym zejdź spokojnie."],"Zacznij blisko podłogi i zwiększaj wysokość stóp stopniowo. Zadbaj o nieśliskie podłoże."],
+
+["Scapular push-ups",2,"10","Dynamiczne",["Przyjmij wysoką deskę z dłońmi pod barkami i wyprostowanymi łokciami.","Pozwól klatce piersiowej opaść lekko między barki, zbliżając łopatki do siebie.","Odepchnij podłoże i rozsuń łopatki, nie zginając łokci.","Powtórz spokojnie, utrzymując napięty brzuch."],"Pilnuj, by ruch nie przechodził w kołysanie biodrami. Możesz wykonać łatwiejszą wersję w klęku."],
+
+["Support hold na paraletkach",3,"15–25 s","Statyczne",["Ustaw paraletki stabilnie i chwyć uchwyty mocnym chwytem neutralnym.","Odepchnij się do podporu na prostych ramionach, unosząc ciało nad podłoże.","Ściągnij barki w dół, napnij brzuch i pośladki. Nogi trzymaj razem i spokojnie.","Utrzymaj podpór przez 15–25 sekund, po czym zejdź bez puszczania uchwytów."],"Nie unoś barków do uszu i nie blokuj łokci agresywnie. Najpierw opanuj stabilny podpor."],
+
+["Pike push-ups",3,"6–10","Dynamiczne",["Ustaw dłonie na podłodze i unieś biodra do pozycji odwróconego V.","Przenieś ciężar w stronę rąk, utrzymując biodra wysoko i napięty brzuch.","Uginaj łokcie, opuszczając głowę w stronę podłogi przed linią dłoni.","Odepchnij podłoże i wróć do pozycji wyjściowej."],"Dostosuj kąt tułowia do możliwości. Nie uderzaj głową o podłogę i nie skracaj ruchu kosztem kontroli."],
+
+["Pompki klasyczne",3,"10–15","Dynamiczne",["Ustaw dłonie nieco szerzej niż barki, palce skieruj do przodu. Wyprostuj nogi.","Napnij brzuch i pośladki, utrzymując ciało w jednej linii.","Uginaj łokcie i opuszczaj klatkę piersiową w kierunku podłogi.","Odepchnij się do góry, nie zapadając biodrami."],"Jeśli nie utrzymujesz techniki, wykonuj wersję z kolan lub z podwyższenia."],
+
+["Unoszenie ramion z gumą",2,"12–15","Dynamiczne",["Stań na gumie jedną lub obiema stopami i chwyć końce. Ramiona trzymaj wzdłuż tułowia.","Ustaw łokcie lekko ugięte, barki opuszczone, brzuch napięty.","Unieś ramiona bokiem do wysokości barków, prowadząc dłonie i łokcie płynnie.","Powoli opuść ręce do pozycji startowej."],"Nie unoś barków do uszu ani nie zarzucaj tułowiem. Użyj lekkiego oporu i kontroluj opuszczanie."],
+
+["Band pull-aparts",2,"15–20","Dynamiczne",["Chwyć gumę oburącz przed sobą na wysokości klatki piersiowej. Ramiona wyprostuj, ale nie blokuj łokci.","Napnij brzuch i opuść barki.","Rozciągnij gumę, rozprowadzając dłonie na boki i ściągając łopatki.","Powoli wróć do pozycji początkowej, nie tracąc kontroli."],"Nie wyginaj lędźwi i nie unoś barków. Dostosuj rozstaw dłoni do oporu gumy."],
+
+["Uginanie ramion z gumą",2,"12–15","Dynamiczne",["Stań na środku gumy i chwyć końce podchwytem.","Trzymaj łokcie przy bokach, barki opuszczone i tułów nieruchomy.","Ugnij łokcie, unosząc dłonie w stronę barków.","Powoli opuść dłonie, kontrolując napięcie gumy."],"Nie pomagaj sobie zamachem. Dobierz opór tak, aby ostatnie powtórzenia były wymagające, ale poprawne."]
+
+]},
+
+{day:"Dzień 4",date:"Sobota",name:"FULL BODY + CORE",short:"FULL BODY",color:"#73e0b0",items:[
+
+["Przysiady",3,"12–15","Dynamiczne",["Stań mniej więcej na szerokość barków, palce stóp skieruj lekko na zewnątrz.","Napnij brzuch, cofnij biodra i uginaj kolana, jakbyś siadał na krześle.","Zejdź do głębokości, którą utrzymujesz bez odrywania pięt i bez bólu.","Odepchnij podłogę całą stopą i wróć do stania."],"Kolana prowadź w kierunku palców stóp. Nie pozwól, by zapadały się do środka."],
+
+["Bulgarian split squat",3,"8–10 / noga","Dynamiczne",["Stań tyłem do stabilnej ławki lub niskiego podwyższenia i oprzyj na nim grzbiet jednej stopy.","Druga stopa stoi z przodu na tyle daleko, by podczas zejścia pięta pozostała na ziemi.","Uginaj przednie kolano i biodro, opuszczając miednicę pionowo w dół.","Odepchnij się przednią stopą i wróć do góry. Wykonaj wszystkie powtórzenia, potem zmień nogę."],"Zacznij od małego zakresu i trzymaj się podpory, jeśli tracisz równowagę. Kolano prowadź zgodnie z kierunkiem stopy."],
+
+["Glute bridge",3,"12–15","Dynamiczne",["Połóż się na plecach, ugnij kolana i ustaw stopy na podłodze mniej więcej na szerokość bioder.","Ręce ułóż wzdłuż tułowia, napnij brzuch i delikatnie podwiń miednicę.","Wciśnij stopy w podłoże i unieś biodra, aż tułów i uda utworzą zbliżoną linię.","Zatrzymaj ruch na chwilę, mocno napnij pośladki i powoli opuść biodra."],"Nie wypychaj żeber i nie przeprostowuj lędźwi. Ruch ma pochodzić głównie z bioder i pośladków."],
+
+["Wspięcia na palce",3,"15–20","Dynamiczne",["Stań prosto, stopy ustaw na szerokość bioder. Dla równowagi możesz lekko oprzeć dłonie o ścianę.","Powoli unieś pięty, przenosząc ciężar na przód stóp.","Zatrzymaj się na górze i napnij łydki.","Opuść pięty powoli, aż poczujesz rozciągnięcie łydek."],"Nie odbijaj się sprężyście. Zachowaj pełną kontrolę i równomiernie obciążaj obie stopy."],
+
+["Podciąganie z gumą",2,"5–8","Dynamiczne",["Złap drążek nachwytem, dłonie ustaw nieco szerzej niż barki. Załóż gumę asekuracyjną, jeśli jej potrzebujesz.","Napnij brzuch i ustaw barki aktywnie.","Przyciągaj łokcie w dół, unosząc ciało w stronę drążka bez bujania.","Opuść się powoli do kontrolowanego zwisu."],"Guma ma pomagać, a nie wyrzucać ciało do góry. Wybierz opór umożliwiający równe powtórzenia."],
+
+["Pompki klasyczne",2,"10–15","Dynamiczne",["Ustaw dłonie nieco szerzej niż barki i wyprostuj nogi.","Napnij brzuch oraz pośladki, utrzymując prostą linię ciała.","Uginaj łokcie i opuszczaj klatkę piersiową w stronę podłogi.","Odepchnij się do góry bez zapadania bioder."],"W razie potrzeby zmniejsz trudność, opierając dłonie o stabilne podwyższenie."],
+
+["Wiosłowanie gumą",2,"12–15","Dynamiczne",["Zaczep gumę o stabilny punkt na wysokości brzucha lub oprzyj ją o stopy w siadzie.","Chwyć końce, ustaw plecy neutralnie i lekko napnij brzuch.","Przyciągnij dłonie do dolnych żeber, prowadząc łokcie blisko ciała.","Powoli wyprostuj ręce, nie garbiąc się."],"Punkt zaczepienia musi być bezpieczny. Nie szarp gumy i nie odchylaj tułowia."],
+
+["Tuck support hold",3,"10–15 s","Statyczne",["Ustaw paraletki na stabilnym podłożu i chwyć uchwyty.","Odepchnij się do podporu na prostych ramionach, barki trzymaj nisko.","Ugnij kolana i przyciągnij je do klatki piersiowej, unosząc stopy nad podłoże.","Utrzymaj pozycję przez 10–15 sekund, oddychając i nie tracąc podporu."],"Jeśli nie możesz oderwać stóp, ćwicz najpierw sam podpor. Nie zapadaj się w barkach."],
+
+["Reverse crunch",2,"12","Dynamiczne",["Połóż się na plecach, zegnij kolana i ustaw ręce wzdłuż tułowia.","Napnij brzuch i przyciągnij kolana w stronę klatki, delikatnie unosząc miednicę.","Nie używaj zamachu — ruch wykonuj przez kontrolowane podwinięcie miednicy.","Powoli opuść biodra na podłogę i powtórz."],"Nie odrywaj całych pleców od podłogi. Skup się na pracy brzucha i płynnym ruchu."],
+
+["Plank",2,"30–40 s","Statyczne",["Oprzyj przedramiona na podłodze, łokcie ustaw pod barkami. Wyprostuj nogi i oprzyj się na palcach stóp.","Ustaw ciało w jednej linii od głowy do pięt.","Napnij brzuch i pośladki, delikatnie podwiń miednicę i patrz w podłogę.","Utrzymaj 30–40 sekund, oddychając spokojnie i nie opuszczając bioder."],"Jeśli lędźwie zaczynają się wyginać, przerwij serię. Lepiej krótsza deska z dobrą pozycją niż długie wiszenie."]
+
+]}
+
+];
+
+const totalSets=daysData.reduce((s,d)=>s+d.items.reduce((a,e)=>a+e[1],0),0);
+
+const storageKey='calisthenicsPlanProgressV1';
+
+let progress=JSON.parse(localStorage.getItem(storageKey)||'{}');
+
+let activeDay=0,activeExercise=null;
+
+const $=id=>document.getElementById(id);
+
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+function key(d,i){return d+'-'+i}
+
+function checkedCount(){return Object.values(progress).reduce((a,v)=>a+(Array.isArray(v)?v.filter(Boolean).length:0),0)}
+
+function updateProgress(){let n=checkedCount(),p=Math.round(n/totalSets*100);$('percent').textContent=p+'%';$('ring').style.setProperty('--progress',p+'%');$('progressText').textContent=`Wykonane serie: ${n} z ${totalSets}`}
+
+function save(){localStorage.setItem(storageKey,JSON.stringify(progress));updateProgress()}
+
+function renderDays(){ $('days').innerHTML=daysData.map((d,i)=>`<button class="day ${i===activeDay?'active':''}" data-day="${i}" style="--glow:${d.color}"><span class="num">0${i+1} / ${d.date.toUpperCase()}</span><strong>${d.name}</strong><small>${d.date}</small><span class="count">${d.items.length} ćwiczeń</span></button>`).join('');document.querySelectorAll('.day').forEach(b=>b.onclick=()=>{activeDay=+b.dataset.day;renderDays();renderExercises()})}
+
+function renderExercises(){const d=daysData[activeDay],q=$('search').value.toLowerCase().trim();$('workoutName').textContent=d.name;$('workoutDay').textContent=d.date.toUpperCase()+' • '+d.items.length+' ĆWICZEŃ';let list=d.items.map((e,i)=>({e,i})).filter(x=>x.e[0].toLowerCase().includes(q));$('exerciseGrid').innerHTML=list.length?list.map(({e,i})=>{let done=(progress[key(activeDay,i)]||[]).filter(Boolean).length;return `<button class="exercise ${done===e[1]?'done':''}" data-ex="${i}"><span class="ex-icon">${e[3]==='Statyczne'?'◉':'↗'}</span><span class="ex-info"><strong>${esc(e[0])}</strong><small>${e[1]} serie&nbsp; • &nbsp;${esc(e[2])} ${done?` • <span class="done-mark">${done}/${e[1]} ZROBIONE</span>`:''}</small></span><span class="ex-arrow">›</span></button>`}).join(''):'<div class="no-results">Nie znaleziono ćwiczenia. Spróbuj innej nazwy.</div>';document.querySelectorAll('[data-ex]').forEach(b=>b.onclick=()=>openExercise(+b.dataset.ex))}
+
+function openExercise(i){activeExercise=i;const d=daysData[activeDay],e=d.items[i],k=key(activeDay,i);$('modalDay').textContent=`DAY 0${activeDay+1} / ${d.name}`;$('modalTitle').textContent=e[0];$('modalSubtitle').textContent=`${d.date} • ${e[3]} • Ćwiczenie ${i+1} z ${d.items.length}`;$('meta').innerHTML=`<span class="chip"><b>${e[1]}×</b> serie</span><span class="chip"><b>${esc(e[2])}</b> powtórzenia / czas</span><span class="chip"><b>${e[3]}</b> rodzaj ruchu</span>`;$('steps').innerHTML=e[4].map(s=>`<li>${esc(s)}</li>`).join('');$('tips').innerHTML='<strong>Wskazówka techniczna:</strong> '+esc(e[5]);let a=progress[k]||Array(e[1]).fill(false);$('setList').innerHTML=a.map((v,n)=>`<label class="set-check"><input type="checkbox" data-set="${n}" ${v?'checked':''}> Seria ${n+1}</label>`).join('');$('setCount').textContent=`${a.filter(Boolean).length} / ${e[1]} wykonane`;$('setList').querySelectorAll('input').forEach(c=>c.onchange=()=>{let arr=progress[k]||Array(e[1]).fill(false);arr[+c.dataset.set]=c.checked;progress[k]=arr;save();$('setCount').textContent=`${arr.filter(Boolean).length} / ${e[1]} wykonane`;renderExercises()});$('prev').disabled=i===0;$('prev').style.opacity=i===0?'.35':'1';$('next').textContent=i===d.items.length-1?'Zamknij ✓':'Następne ćwiczenie →';$('modal').classList.add('open');document.body.style.overflow='hidden'}
+
+function closeModal(){$('modal').classList.remove('open');document.body.style.overflow=''}
+
+$('close').onclick=closeModal;$('modal').onclick=e=>{if(e.target===$('modal'))closeModal()};document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal()});$('prev').onclick=()=>{if(activeExercise>0)openExercise(activeExercise-1)};$('next').onclick=()=>{if(activeExercise<daysData[activeDay].items.length-1)openExercise(activeExercise+1);else closeModal()};$('search').addEventListener('input',renderExercises);
+
+$('reset').onclick=()=>{if(confirm('Na pewno wyczyścić cały zapisany postęp?')){progress={};save();renderExercises();toast('Postęp został wyczyszczony.')}};function toast(t){$('toast').textContent=t;$('toast').classList.add('show');setTimeout(()=>$('toast').classList.remove('show'),2200)}
+
+renderDays();renderExercises();updateProgress();
+
+</script>
+
+</body></html>
